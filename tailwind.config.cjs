@@ -1,6 +1,6 @@
 /** Та сама тема для IntelliSense у VS Code та форматування Prettier */
 module.exports = {
-  content: ['./index.html', './Pick-Element-demo.html', './js/**/*.js'],
+  content: ['./index.html', './Pick-Element-demo.html', './js/**/*.js', './assets/js/**/*.js'],
   theme: {
     extend: {
       colors: {

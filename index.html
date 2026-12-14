@@ -442,11 +442,51 @@
           <h2 id="fb-title" class="mb-3 font-display text-3xl font-bold leading-tight text-ink md:text-4xl">Маєш питання чи ідею?</h2>
           <p class="text-base leading-relaxed text-muted">Напиши нам — відповімо протягом доби та врахуємо побажання в наступних оновленнях.</p>
         </div>
-        <form class="card flex flex-col gap-4" action="#" method="post">
-          <div class="flex flex-col gap-1.5"><label for="name" class="text-sm font-semibold text-ink">Ім’я</label><input id="name" name="name" type="text" required class="field"></div>
-          <div class="flex flex-col gap-1.5"><label for="email" class="text-sm font-semibold text-ink">Email</label><input id="email" name="email" type="email" required class="field"></div>
-          <div class="flex flex-col gap-1.5"><label for="message" class="text-sm font-semibold text-ink">Повідомлення</label><textarea id="message" name="message" rows="4" required class="field"></textarea></div>
-          <button class="btn-primary w-full md:w-auto md:self-start" type="submit">Надіслати повідомлення</button>
+        <form id="feedbackForm" class="card grid grid-cols-1 gap-4 md:grid-cols-2" action="#" method="post" novalidate>
+            <div class="flex flex-col gap-1.5">
+              <label for="name" class="text-sm font-semibold text-ink">Ім’я</label>
+              <div class="relative">
+                <input id="name" name="name" type="text" autocomplete="name" required minlength="2" aria-invalid="false" aria-describedby="nameError" class="field pr-10">
+                <svg data-ok="name" class="pointer-events-none absolute right-3 top-3 hidden h-5 w-5 text-green-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+              </div>
+              <p id="nameError" class="hidden text-sm font-medium text-red-700" aria-live="polite"></p>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="email" class="text-sm font-semibold text-ink">Email</label>
+              <div class="relative">
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-invalid="false" aria-describedby="emailError" class="field pr-10">
+                <svg data-ok="email" class="pointer-events-none absolute right-3 top-3 hidden h-5 w-5 text-green-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+              </div>
+              <p id="emailError" class="hidden text-sm font-medium text-red-700" aria-live="polite"></p>
+            </div>
+            <div class="flex flex-col gap-1.5 md:col-span-2">
+              <label for="phone" class="text-sm font-semibold text-ink">Телефон</label>
+              <div class="relative">
+                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380501234567" required aria-invalid="false" aria-describedby="phoneHint phoneError" class="field pr-10">
+                <svg data-ok="phone" class="pointer-events-none absolute right-3 top-3 hidden h-5 w-5 text-green-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+              </div>
+              <p id="phoneHint" class="text-sm text-muted">Формат: +380 і 9 цифр, без пробілів.</p>
+            <p id="phoneError" class="hidden text-sm font-medium text-red-700" aria-live="polite"></p>
+            </div>
+            <div class="flex flex-col gap-1.5 md:col-span-2">
+              <label for="message" class="text-sm font-semibold text-ink">Повідомлення</label>
+              <div class="relative">
+                <textarea id="message" name="message" rows="4" required minlength="10" aria-invalid="false" aria-describedby="messageError" class="field pr-10"></textarea>
+                <svg data-ok="message" class="pointer-events-none absolute right-3 top-3 hidden h-5 w-5 text-green-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+              </div>
+              <p id="messageError" class="hidden text-sm font-medium text-red-700" aria-live="polite"></p>
+            </div>
+            <div class="flex flex-col gap-1.5 md:col-span-2">
+              <div class="flex items-start gap-3">
+                <input id="agree" name="agree" type="checkbox" required aria-invalid="false" aria-describedby="agreeError" class="focus-ring mt-1 h-5 w-5 shrink-0 rounded border-line accent-wine">
+                <label for="agree" class="text-sm leading-relaxed text-ink">Погоджуюсь на обробку моїх даних для відповіді на звернення (навчальна форма, дані нікуди не передаються).</label>
+              </div>
+              <p id="agreeError" class="hidden text-sm font-medium text-red-700" aria-live="polite"></p>
+            </div>
+            <div class="md:col-span-2">
+              <button id="submitBtn" class="btn-primary w-full md:w-auto" type="submit">Надіслати повідомлення</button>
+              <p id="formStatus" class="sr-only" role="status" aria-live="polite"></p>
+            </div>
         </form>
       </div>
     </section>
