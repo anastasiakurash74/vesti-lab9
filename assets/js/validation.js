@@ -37,7 +37,7 @@
   function clearError(id) {
     const el = fields[id];
     const err = errEl(id);
-    el.classList.remove('border-red-500', 'border-green-500');
+    el.classList.remove('border-red-500', 'border-green-600');
     el.setAttribute('aria-invalid', 'false');
     err.textContent = '';
     err.classList.add('hidden');
@@ -58,7 +58,7 @@
   function showSuccess(id) {
     clearError(id);
     if (id === 'agree') return; // для чекбокса достатньо прибрати помилку
-    fields[id].classList.add('border-green-500');
+    fields[id].classList.add('border-green-600');
     const ok = okEl(id);
     if (ok) ok.classList.remove('hidden');
   }
