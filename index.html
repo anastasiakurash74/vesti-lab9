@@ -442,7 +442,7 @@
           <h2 id="fb-title" class="mb-3 font-display text-3xl font-bold leading-tight text-ink md:text-4xl">Маєш питання чи ідею?</h2>
           <p class="text-base leading-relaxed text-muted">Напиши нам — відповімо протягом доби та врахуємо побажання в наступних оновленнях.</p>
         </div>
-        <form id="feedbackForm" class="card grid grid-cols-1 gap-4 md:grid-cols-2" action="#" method="post" novalidate>
+        <form id="feedbackForm" class="card grid grid-cols-1 gap-4 md:grid-cols-2" action="#" method="post" novalidate aria-describedby="formStatus">
             <div class="flex flex-col gap-1.5">
               <label for="name" class="text-sm font-semibold text-ink">Ім’я</label>
               <div class="relative">
@@ -498,6 +498,15 @@
       </div>
     </section>
   </main>
+    <!-- MODAL START: модальне вікно успіху (ЛР9) -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText" tabindex="-1">
+      <div class="w-full max-w-md rounded-2xl bg-surface p-6 shadow-ambient md:p-8">
+        <h2 id="modalTitle" class="mb-3 font-display text-2xl font-bold text-ink">Дякуємо! Ваше повідомлення успішно надіслано.</h2>
+        <p id="modalText" class="mb-6 text-base leading-relaxed text-muted">Форма успішно пройшла клієнтську валідацію. Демонстрація успішного надсилання: бекенду немає, тому дані нікуди не передаються.</p>
+        <button id="modalClose" type="button" class="btn-primary w-full">Закрити</button>
+      </div>
+    </div>
+    <!-- MODAL END -->
 
   <footer class="scroll-mt-[var(--header-offset,88px)] bg-ink py-12 font-sans text-stone-200" id="contacts">
     <div class="mx-auto w-full max-w-container px-4 md:px-6 lg:px-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -536,5 +545,6 @@
   </footer>
 
   <script src="js/app.js" defer></script>
+  <script src="assets/js/validation.js" defer></script>
 </body>
 </html>
